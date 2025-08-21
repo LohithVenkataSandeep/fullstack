@@ -2,141 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Fullstack Items App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .container {
-      background: #fff;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-      width: 420px;
-      text-align: center;
-      color: #333;
-    }
-
-    h1 {
-      margin-bottom: 20px;
-      font-size: 28px;
-      color: #444;
-    }
-
-    input[type="text"] {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      width: 65%;
-      margin-right: 10px;
-    }
-
-    button {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 8px;
-      background: #4caf50;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background: #388e3c;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 20px;
-      text-align: left;
-    }
-
-    li {
-      background: #f4f4f4;
-      margin: 8px 0;
-      padding: 10px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #222;
-      font-weight: 500;
-    }
-
-    .delete-btn {
-      background: #ff4757;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 6px;
-      color: white;
-      cursor: pointer;
-    }
-
-    .delete-btn:hover {
-      background: #e84118;
-    }
-  </style>
+  <title>FastAPI Auth App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>📦 Item Manager</h1>
-    <input type="text" id="itemName" placeholder="Enter item name">
-    <button onclick="addItem()">Add</button>
-    <ul id="itemsList"></ul>
+  <h1>Items</h1>
+
+  <div id="authSection">
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <input type="text" id="signupUsername" placeholder="Username" required>
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      <button type="submit">Signup</button>
+    </form>
+
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
   </div>
 
-  <script>
-    const API_URL = "http://127.0.0.1:8000/items";
+  <div id="itemSection" style="display:none;">
+    <ul id="items"></ul>
+    <h2>Add New Item</h2>
+    <form id="itemForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="text" id="description" placeholder="Description" required>
+      <button type="submit">Add Item</button>
+    </form>
+    <button onclick="logout()">Logout</button>
+  </div>
 
-    async function fetchItems() {
-      const response = await fetch(API_URL);
-      const items = await response.json();
-      const list = document.getElementById("itemsList");
-      list.innerHTML = "";
-      items.forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = `${item.id}. ${item.name}`;
-
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "Delete";
-        delBtn.className = "delete-btn";
-        delBtn.onclick = () => deleteItem(item.id);
-
-        li.appendChild(delBtn);
-        list.appendChild(li);
-      });
-    }
-
-    async function addItem() {
-      const itemName = document.getElementById("itemName").value;
-      if (!itemName) return alert("Please enter an item name!");
-
-      await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: itemName })
-      });
-
-      document.getElementById("itemName").value = "";
-      fetchItems();
-    }
-
-    async function deleteItem(id) {
-      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-      fetchItems();
-    }
-
-    fetchItems();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
